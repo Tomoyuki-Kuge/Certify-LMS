@@ -18,3 +18,7 @@ yarn-error.log
 /.idea
 /.vscode
 .tmp-design-compare/
+
+# ローカル専用の参照資料・Codex設定
+/docs/reference/
+/.codex/
