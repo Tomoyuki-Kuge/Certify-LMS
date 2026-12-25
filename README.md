@@ -167,10 +167,10 @@ sail bin pint --test     # 整形漏れの確認（CI 相当のチェック）
 
 | 対象 | 決定内容 | 確認先Q | 状態・根拠 | 実現する契約の参照先 |
 |---|---|---|---|---|
-| 通知文言 | 未確定。具体的なタイトル・本文・差込項目を回答後にここだけへ記載 | [Q-13](docs/design/questions.md#q-13) | 未回答 | [表示箇所](docs/design/screens.md) |
-| 通知・関連記録の保持 | 未確定。保持期間・削除後の参照を区別して記載 | [Q-13](docs/design/questions.md#q-13) | 未回答 | [DBと削除制約](docs/design/data.md) |
-| 送信時点の内容固定 | 未確定。対象確定・文言生成・送信・保存のどの時点かを記載 | [Q-13](docs/design/questions.md#q-13) | 未回答 | [保存順](docs/design/behavior.md) |
-| Seeder再実行 | 未確定。既存入力の上書き・重複・通知副作用の扱いを記載 | [Q-14](docs/design/questions.md#q-14) | 未回答 | [指定初期データ](docs/design/features.md#seederの責務と指定初期データ)・[保存順](docs/design/behavior.md) |
-| 候補0件 | 未確定。候補種別ごとの操作可否を記載 | [Q-15](docs/design/questions.md#q-15) | 未回答 | [0件表示](docs/design/screens.md#表示用丸めと0件表示) |
+| 通知文言 | 未確定。具体的なタイトル・本文・差込項目を回答後にここだけへ記載 | [Q-11](docs/design/questions.md#q-11) | 未回答 | [表示箇所](docs/design/screens.md) |
+| 通知・関連記録の保持 | 未確定。保持期間・削除後の参照を区別して記載 | [Q-11](docs/design/questions.md#q-11) | 未回答 | [DBと削除制約](docs/design/data.md) |
+| 送信時点の内容固定 | 未確定。対象確定・文言生成・送信・保存のどの時点かを記載 | [Q-11](docs/design/questions.md#q-11) | 未回答 | [保存順](docs/design/behavior.md) |
+| Seeder再実行 | 未確定。既存入力の上書き・重複・通知副作用の扱いを記載 | [Q-12](docs/design/questions.md#q-12) | 未回答 | [指定初期データ](docs/design/features.md#seederの責務と指定初期データ)・[保存順](docs/design/behavior.md) |
+| 候補0件 | 未確定。候補種別ごとの操作可否を記載 | [Q-13](docs/design/questions.md#q-13) | 未回答 | [0件表示](docs/design/screens.md#表示用丸めと0件表示) |
 
 確定時は決定日・決定者・根拠を添え、QA側には要約とこの節へのリンクを残す。他の正本は決定全文を複写せず、実現に必要な型・処理順・表示箇所のみを管理する。

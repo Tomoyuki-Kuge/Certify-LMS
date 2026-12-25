@@ -225,7 +225,7 @@ Story 9件・Bug 16件・Task 2件の計27件。機能の記載は要件の要�
 
 ## Seederの責務と指定初期データ
 
-既存Seederの呼出順は[DatabaseSeeder.php](../../database/seeders/DatabaseSeeder.php)を参照する。下表は資料の指定であり、新規Seederの実装済み一覧ではない。Seeder再実行時の上書き・重複・通知抑止は[要件外決定](../../README.md#要件定義書外の決定事項)と[Q-14](questions.md#q-14)で扱う。
+既存Seederの呼出順は[DatabaseSeeder.php](../../database/seeders/DatabaseSeeder.php)を参照する。下表は資料の指定であり、新規Seederの実装済み一覧ではない。Seeder再実行時の上書き・重複・通知抑止は[要件外決定](../../README.md#要件定義書外の決定事項)と[Q-12](questions.md#q-12)で扱う。
 
 | F | 指定初期データ | 既存／新規の担当 |
 |---|---|---|

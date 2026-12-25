@@ -27,7 +27,7 @@ DB構造・型・キー・関連・削除制約、Eloquentモデル設定、集�
 
 既存構造は[マイグレーション](../../database/migrations/)・[モデル](../../app/Models/)・[ONBOARDING 第3章](../../ONBOARDING.md#3-ドメインモデル地図)と照合する。前回会話のDB案は未採用。今回の雛形作成を新テーブル・列・索引の採用としない。
 
-既存[Enrollment](../../app/Models/Enrollment.php)はSoftDeletesを使用し、[受講解除Action](../../app/UseCases/Enrollment/DestroyAction.php)は `delete()` を呼ぶ。親の論理削除ではDBの削除CASCADEは発動しない。目標・内部メモの保持方針は[Q-11](questions.md#q-11)の回答後に定義する。
+既存[Enrollment](../../app/Models/Enrollment.php)はSoftDeletesを使用し、[受講解除Action](../../app/UseCases/Enrollment/DestroyAction.php)は `delete()` を呼ぶ。親の論理削除ではDBの削除CASCADEは発動しない。目標・内部メモの保持方針は[Q-09](questions.md#q-09)の回答後に定義する。
 
 ## テーブルとカラム
 
