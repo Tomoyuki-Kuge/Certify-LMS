@@ -15,10 +15,10 @@ Laravel 10 / Blade / Tailwind CSS の既存システムに途中参画する模�
 | 確認したいこと | 参照先 |
 |---|---|
 | プロダクト概要・環境構築・環境変数 | [README.md](README.md) |
-| 開発の進め方・担当範囲・ブランチ／PR運用 | [要件シート：シート1 概要](<docs/reference/久下 智之さん_新模擬案件_CertifyLMS_要件シート/シート1 概要.html>) |
-| チケット一覧・フェーズ・依存関係 | [要件シート：シート2 チケット一覧](<docs/reference/久下 智之さん_新模擬案件_CertifyLMS_要件シート/シート2 チケット一覧.html>) |
+| 開発の進め方・担当範囲・ブランチ／PR運用 | [要件シート：シート1 概要](<docs/reference/CertifyLMS_sheet/シート1 概要.html>) |
+| チケット一覧・フェーズ・依存関係 | [要件シート：シート2 チケット一覧](<docs/reference/CertifyLMS_sheet/シート2 チケット一覧.html>) |
 | チケットごとの詳細要件 | [docs/reference/CertifyLMS_Tickets_Export/](docs/reference/CertifyLMS_Tickets_Export/) 配下の各チケットの `.docx` |
-| 設計書 | [docs/design/](docs/design/)（現在は空） |
+| 設計書 | [docs/design/](docs/design/) |
 | Issueごとの作業記録 | [docs/issue/](docs/issue/)（現在は空） |
 | コード構成・命名規則・既存実装の手本・フロントエンド構成 | [ONBOARDING.md](ONBOARDING.md) |
 | 書式・PHPコード整形 | [.editorconfig](.editorconfig)、[pint.json](pint.json) |
@@ -65,7 +65,7 @@ Laravel 10 / Blade / Tailwind CSS の既存システムに途中参画する模�
 
 ## プルリクエストの本文
 
-[要件シート：シート1 概要](<docs/reference/久下 智之さん_新模擬案件_CertifyLMS_要件シート/シート1 概要.html>) の「PR 5 セクションの書き方」に従い、[.github/PULL_REQUEST_TEMPLATE.md](.github/PULL_REQUEST_TEMPLATE.md) の5セクションを次の順序で記述する。
+[要件シート：シート1 概要](<docs/reference/CertifyLMS_sheet/シート1 概要.html>) の「PR 5 セクションの書き方」に従い、[.github/PULL_REQUEST_TEMPLATE.md](.github/PULL_REQUEST_TEMPLATE.md) の5セクションを次の順序で記述する。
 
 ```markdown
 ## 概要
