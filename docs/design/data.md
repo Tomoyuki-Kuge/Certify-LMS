@@ -28,6 +28,8 @@ DB構造・型・キー・関連・削除制約、Eloquentモデル設定、集�
 
 既存構造は[マイグレーション](../../database/migrations/)・[モデル](../../app/Models/)・[ONBOARDING 第3章](../../ONBOARDING.md#3-ドメインモデル地図)と照合する。前回会話のDB案は未採用。今回の雛形作成を新テーブル・列・索引の採用としない。
 
+2026-12-30、Issue #1（S-B-01）の準備計画と設計の照合により、QaThread／QaReplyの追加と既存に合わせたULID採用は開発側の提案として整理した。テーブル名・具体カラム・型・FK・索引・castsは未採用であり、実装前に本書の担当欄へ採用内容と理由を記録する。[S-B-01の仮確定入力](screens.md#s-b-01-provisional-input)の採用をDB方式の採用とは扱わない。根拠は今回のユーザー依頼「修正お願いします」と既存実装の照合で、PMの業務回答ではない。実装・DB変更・検証完了を意味しない。
+
 既存[Enrollment](../../app/Models/Enrollment.php)はSoftDeletesを使用し、[受講解除Action](../../app/UseCases/Enrollment/DestroyAction.php)は `delete()` を呼ぶ。親の論理削除ではDBの削除CASCADEは発動しない。[Q-09](questions.md#q-09)により、解除時に目標を削除し内部メモを保持して通常一覧から除外する。SoftDeleteではDBのCASCADEが発動しないため、子処理を別途設計する。
 
 ## テーブルとカラム
