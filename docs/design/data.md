@@ -34,6 +34,19 @@ DB構造・型・キー・関連・削除制約、Eloquentモデル設定、集�
 
 ## テーブルとカラム
 
+### F-01 採用定義（2026-12-30）
+
+Issue #1の実装依頼に基づき、開発側で既存ChatMessage等と同じULID方式を採用する。前節の提案状態は当時の履歴であり、F-01については本節が現行定義。入力制限・画面遷移の仮採用とは区別する。
+
+| テーブル | 定義 |
+|---|---|
+| qa_threads | id: ULID主キー、certification_id: 必須FK、user_id: 必須FK、title: varchar(200)必須、body: text必須、status: varchar(20)必須・既定unresolved、resolved_at: nullable timestamp、created_at／updated_at: timestamps |
+| qa_replies | id: ULID主キー、qa_thread_id: 必須FK、user_id: 必須FK、body: text必須、created_at／updated_at: timestamps |
+
+資格・投稿者へのFKは物理削除をRESTRICTし、質問→回答のみCASCADEで孤児を防ぐ。ユーザーの既存SoftDeleteは保持し、資格や投稿者の削除に連動して掲示板履歴を消さない。質問・回答にはSoftDeletesを付けない。索引は質問の(created_at, id)、(certification_id, status, created_at, id)、user_id、回答の(qa_thread_id, created_at, id)、user_idとする。
+
+QaThreadはHasUlids／HasFactory、statusをQaThreadStatus（Open=unresolved、Resolved=resolved）、resolved_atをdatetimeへcastする。関連はuser／certification／replies。QaReplyはHasUlids／HasFactory、user／thread（qa_thread_id）を持つ。fillableは各モデルの業務入力とFKのみで、認証主体はActionが設定する。
+
 | F | 既存流用／追加／変更 | テーブル | カラム | DB型・長さ・符号 | NULL | 既定値 | 用途・根拠・採用状態 |
 |---|---|---|---|---|---|---|---|
 | 未記入 | 未決定 | 未記入 | 未記入 | 未記入 | 未記入 | 未記入 | 未記入 |
