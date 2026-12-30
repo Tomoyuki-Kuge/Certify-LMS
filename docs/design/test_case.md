@@ -48,16 +48,16 @@
 
 | ID | 何を確かめるか | 区分（正常系／異常系／境界値） | 元になった設計書 |
 |---|---|---|---|
-| T-01-01 | MySQLで担当正本のテーブル・型・NULL・既定値・PK／FK／索引・モデルcastsと関連を照合する。定義欄は未記入のため具体値・新規テーブル採用は（※仕様保留中）。DB型からWeb必須やJSON型を推定しない。 | 正常系 | [data DB定義](data.md#テーブルとカラム)・[関連](data.md#キーとリレーションと削除制約)・[開発側確認](questions.md#開発側で調査する事項) |
-| T-01-02 | 孤児参照・別親ID差し替えを拒否し、管理者の質問削除で回答も物理削除されること、受講解除時と親物理削除時の子処理をQ-09どおり検証する。具体FK・実現方式は未採用（※仕様保留中）。 | 異常系 | [data DB定義](data.md#テーブルとカラム)・[関連](data.md#キーとリレーションと削除制約)・[Q-01](questions.md#q-01)・[Q-09](questions.md#q-09)・[Q-17](questions.md#q-17) |
-| T-01-03 | DatabaseSeederの呼出順と前提依存を照合し、前提不足時の警告・投入結果を確認する。新規担当Seederの呼出追加箇所は未決定（※仕様保留中）。 | 正常系 | [features 初期データ](features.md#seederの責務と指定初期データ)・[DatabaseSeeder](../../database/seeders/DatabaseSeeder.php)・[Q-12](questions.md#q-12) |
-| T-01-04 | 公開資格ごとの質問・解決状態・回答数・作成日時・固定投稿者が指定初期データを満たすか確認する。新規担当Seederクラスは未定（※仕様保留中）。 | 正常系 | [features 初期データ](features.md#seederの責務と指定初期データ)・[Q-12](questions.md#q-12) |
-| T-01-05 | 一覧の資格／解決状態／部分一致検索、ページ移動時の対象範囲をHTTPで確認する。ページ件数・同日時の順序は未定義（※仕様保留中）。 | 正常系 | [features F-01](features.md#basic機能一覧)・[screens 入力](screens.md#web入力の観測値)・[確認待ち](questions.md#開発側で調査する事項) |
+| T-01-01 | MySQLでdataのF-01採用定義に従いテーブル・型・NULL・既定値・PK／FK／索引・モデルcastsと関連を照合する。DB型からWeb必須やJSON型を推定しない。方式採用と検証完了を区別する。 | 正常系 | [data DB定義](data.md#テーブルとカラム)・[関連](data.md#キーとリレーションと削除制約) |
+| T-01-02 | 質問・回答の孤児参照と別の質問への回答ID差し替えを拒否し、管理者の質問削除で配下回答も物理削除されることを検証する。FK・連動削除はdataのF-01採用定義に照合する。Q-09の目標／メモ処理はT-05-05・T-07-05で扱い、S-B-01の完了条件に含めない。 | 異常系 | [data DB定義](data.md#テーブルとカラム)・[Q-01](questions.md#q-01)・[Q-17](questions.md#q-17) |
+| T-01-03 | 採用したQaBoardSeederについて、DatabaseSeederの呼出順と前提依存を照合し、前提不足時の警告・投入結果を確認する。呼出順の契約はbehaviorを参照する。 | 正常系 | [features 初期データ](features.md#seederの責務と指定初期データ)・[behavior 保存順](behavior.md#保存順とトランザクション)・[DatabaseSeeder](../../database/seeders/DatabaseSeeder.php) |
+| T-01-04 | QaBoardSeederで公開資格ごとの質問・解決状態・回答数・作成日時・固定投稿者が指定初期データを満たすか確認する。 | 正常系 | [features 初期データ](features.md#seederの責務と指定初期データ)・[Q-12](questions.md#q-12) |
+| T-01-05 | 一覧の資格／解決状態／部分一致検索、作成日時の新しい順、ページ移動時の対象範囲と検索条件の維持をHTTPで確認する。ページ件数・同日時の順序はscreensのユーザー仮採用条件を適用する。 | 正常系 | [features F-01](features.md#basic機能一覧)・[screens 一覧](screens.md#sc-4347-質問掲示板) |
 | T-01-06 | 受講登録なしでも受講中受講生は公開資格の質問・回答が可能、コーチは担当公開資格の閲覧・回答のみ、管理者は横断閲覧・削除のみであることを確認する。 | 正常系 | [permissions 認可](permissions-api.md#認可マトリクス) |
 | T-01-07 | 本人以外の編集・解決切替、担当外コーチの閲覧／回答、管理者の投稿／内容編集を拒否する。送信user_idで主体を変更できず、replyとthreadの親子関係も検証する。 | 異常系 | [permissions 認可](permissions-api.md#認可マトリクス) |
-| T-01-08 | 未送信・空文字・空白のみ・未指定上限前後・不正資格IDを検証する。既存必須条件を維持し、必須候補なしは登録しない。エラーは自然な日本語。未指定の上限・計測方法は（※仕様保留中）。 | 境界値 | [screens 入力](screens.md#web入力の観測値)・[Q-10](questions.md#q-10)・[Q-13](questions.md#q-13) |
-| T-01-09 | 回答0件の本人質問削除を許可し、回答ありは拒否して本文・回答を維持する。管理者は回答の有無によらず本文・配下回答を物理削除する。競合方式・二重削除応答・DB失敗時の具体方針は（※仕様保留中）。 | 異常系 | [behavior 競合](behavior.md#競合と冪等性)・[behavior 保存順](behavior.md#保存順とトランザクション)・[Q-01](questions.md#q-01)・[Q-17](questions.md#q-17) |
-| T-01-10 | 新規Seederを再実行して重複登録・利用者データの意図しない上書きを避けることを確認する。自然キー・通知抑止方式は未採用（※仕様保留中）。既存全Seederの再実行対応を追加の合格条件にしない。 | 異常系 | [features 初期データ](features.md#seederの責務と指定初期データ)・[Q-12](questions.md#q-12) |
+| T-01-08 | 未送信・空文字・半角／全角空白・タブ／改行のみ・仮確定上限の直前／一致／超過・不正資格IDを検証する。結合文字・絵文字の計測、任意検索語の空欄／空白のみと上限超過も担当正本に照合する。既存必須条件を維持し、必須候補なしは登録しない。エラーは自然な日本語。入力条件はユーザー指定により仮採用、PM確認待ち。検証は未実施。 | 境界値 | [screens 仮確定入力](screens.md#s-b-01-provisional-input)・[Q-10](questions.md#q-10)・[Q-13](questions.md#q-13) |
+| T-01-09 | 回答0件の本人質問削除を許可し、回答ありは拒否して本文・回答を維持する。管理者は本文・配下回答を物理削除する。競合方式・二重削除応答・DB失敗時はbehaviorのF-01採用方式とpermissions-apiの仮採用応答に照合する。逐次操作と実際の並行実行の検証結果は分ける。 | 異常系 | [behavior 保存順](behavior.md#保存順とトランザクション)・[permissions 応答](permissions-api.md#エンドポイント台帳)・[Q-01](questions.md#q-01)・[Q-17](questions.md#q-17) |
+| T-01-10 | QaBoardSeederを再実行して重複登録・利用者データの意図しない上書き・削除回答の復元を避けることを確認する。ID識別・通知抑止はbehaviorのF-01採用方式に照合する。既存全Seederの改修を追加の合格条件にしない。 | 異常系 | [features 初期データ](features.md#seederの責務と指定初期データ)・[behavior 保存順](behavior.md#保存順とトランザクション)・[Q-12](questions.md#q-12) |
 
 ---
 

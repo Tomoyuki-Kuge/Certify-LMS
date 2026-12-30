@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\UseCases\Dashboard;
 
+use App\Enums\CertificationStatus;
 use App\Enums\EnrollmentStatus;
 use App\Enums\MeetingStatus;
 use App\Enums\QaThreadStatus;
@@ -100,6 +101,7 @@ final class FetchCoachDashboardAction
 
         return QaThread::query()
             ->whereIn('certification_id', $certificationIds)
+            ->whereHas('certification', fn ($query) => $query->where('status', CertificationStatus::Published))
             ->where('status', QaThreadStatus::Open)
             ->whereDoesntHave('replies')
             ->count();
@@ -121,6 +123,7 @@ final class FetchCoachDashboardAction
 
         return QaThread::query()
             ->whereIn('certification_id', $certificationIds)
+            ->whereHas('certification', fn ($query) => $query->where('status', CertificationStatus::Published))
             ->where('status', QaThreadStatus::Open)
             ->whereDoesntHave('replies')
             ->with(['user', 'certification'])

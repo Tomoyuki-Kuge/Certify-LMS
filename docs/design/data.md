@@ -28,9 +28,24 @@ DB構造・型・キー・関連・削除制約、Eloquentモデル設定、集�
 
 既存構造は[マイグレーション](../../database/migrations/)・[モデル](../../app/Models/)・[ONBOARDING 第3章](../../ONBOARDING.md#3-ドメインモデル地図)と照合する。前回会話のDB案は未採用。今回の雛形作成を新テーブル・列・索引の採用としない。
 
+2026-12-30、Issue #1（S-B-01）の準備計画と設計の照合により、QaThread／QaReplyの追加と既存に合わせたULID採用は開発側の提案として整理した。テーブル名・具体カラム・型・FK・索引・castsは未採用であり、実装前に本書の担当欄へ採用内容と理由を記録する。[S-B-01の仮確定入力](screens.md#s-b-01-provisional-input)の採用をDB方式の採用とは扱わない。根拠は今回のユーザー依頼「修正お願いします」と既存実装の照合で、PMの業務回答ではない。実装・DB変更・検証完了を意味しない。
+
 既存[Enrollment](../../app/Models/Enrollment.php)はSoftDeletesを使用し、[受講解除Action](../../app/UseCases/Enrollment/DestroyAction.php)は `delete()` を呼ぶ。親の論理削除ではDBの削除CASCADEは発動しない。[Q-09](questions.md#q-09)により、解除時に目標を削除し内部メモを保持して通常一覧から除外する。SoftDeleteではDBのCASCADEが発動しないため、子処理を別途設計する。
 
 ## テーブルとカラム
+
+### F-01 採用定義（2026-12-30）
+
+Issue #1の実装依頼に基づき、開発側で既存ChatMessage等と同じULID方式を採用する。前節の提案状態は当時の履歴であり、F-01については本節が現行定義。入力制限・画面遷移の仮採用とは区別する。
+
+| テーブル | 定義 |
+|---|---|
+| qa_threads | id: ULID主キー、certification_id: 必須FK、user_id: 必須FK、title: varchar(200)必須、body: text必須、status: varchar(20)必須・既定unresolved、resolved_at: nullable timestamp、created_at／updated_at: timestamps |
+| qa_replies | id: ULID主キー、qa_thread_id: 必須FK、user_id: 必須FK、body: text必須、created_at／updated_at: timestamps |
+
+資格・投稿者へのFKは物理削除をRESTRICTし、質問→回答のみCASCADEで孤児を防ぐ。ユーザーの既存SoftDeleteは保持し、資格や投稿者の削除に連動して掲示板履歴を消さない。質問・回答にはSoftDeletesを付けない。索引は質問の(created_at, id)、(certification_id, status, created_at, id)、user_id、回答の(qa_thread_id, created_at, id)、user_idとする。
+
+QaThreadはHasUlids／HasFactory、statusをQaThreadStatus（Open=unresolved、Resolved=resolved）、resolved_atをdatetimeへcastする。関連はuser／certification／replies。QaReplyはHasUlids／HasFactory、user／thread（qa_thread_id）を持つ。fillableは各モデルの業務入力とFKのみで、認証主体はActionが設定する。
 
 | F | 既存流用／追加／変更 | テーブル | カラム | DB型・長さ・符号 | NULL | 既定値 | 用途・根拠・採用状態 |
 |---|---|---|---|---|---|---|---|
